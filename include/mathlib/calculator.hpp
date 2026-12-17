@@ -19,6 +19,9 @@ public:
     int sum(const std::vector<int>& values) const;
 };
 
+double compute_mean(const std::vector<int>& values);
+int clamp_value(int value, int min_value, int max_value);
+
 }  // namespace mathlib
 
 #endif  // MATHLIB_CALCULATOR_HPP
