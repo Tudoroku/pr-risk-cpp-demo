@@ -3,6 +3,7 @@
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
+#include <thread>
 #include <vector>
 
 namespace {
@@ -35,6 +36,20 @@ int main() {
     expect_equal(calc.multiply(3, 7), 21, "multiply(3, 7)");
     expect_near(calc.divide(9.0, 2.0), 4.5, 1e-9, "divide(9.0, 2.0)");
     expect_equal(calc.sum({1, 2, 3, 4}), 10, "sum({1, 2, 3, 4})");
+
+#ifndef MATHLIB_THREAD_SAFE
+    std::cerr << "FAIL: expected MATHLIB_THREAD_SAFE compile definition\n";
+    ++failures;
+#endif
+
+    int thread_sum_a = 0;
+    int thread_sum_b = 0;
+    std::thread worker_a([&]() { thread_sum_a = calc.sum({10, 20, 30}); });
+    std::thread worker_b([&]() { thread_sum_b = calc.add(17, 25); });
+    worker_a.join();
+    worker_b.join();
+    expect_equal(thread_sum_a, 60, "concurrent sum({10, 20, 30})");
+    expect_equal(thread_sum_b, 42, "concurrent add(17, 25)");
 
     bool threw = false;
     try {

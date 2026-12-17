@@ -5,6 +5,8 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+find_package(Threads REQUIRED)
+
 add_library(mathlib
     src/calculator.cpp
 )
@@ -12,6 +14,16 @@ add_library(mathlib
 target_include_directories(mathlib
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_link_libraries(mathlib
+    PUBLIC
+        Threads::Threads
+)
+
+target_compile_definitions(mathlib
+    PUBLIC
+        MATHLIB_THREAD_SAFE=1
 )
 
 enable_testing()
