@@ -1,0 +1,30 @@
+# Trusted team policy and build/test execution settings for pr-risk-cpp-demo.
+# Validate anytime with: pr-risk config validate
+
+[commands]
+build = "cmake -S . -B build && cmake --build build --config Debug"
+test = "ctest --test-dir build -C Debug --output-on-failure"
+
+[execution]
+timeout_seconds = 120
+executor = "local"
+
+[ci]
+fail_on = "high"
+
+[policy.weights]
+cmake = 25
+header_api = 25
+source_file = 5
+missing_tests = 25
+build_failure = 30
+test_failure = 25
+build_timeout = 20
+test_timeout = 20
+
+[policy.thresholds]
+medium = 40
+high = 70
+
+[policy.limits]
+max_source_score = 25

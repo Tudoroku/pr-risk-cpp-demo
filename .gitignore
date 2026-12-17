@@ -1,0 +1,9 @@
+build/
+cmake-build-*/
+.vs/
+out/
+*.o
+*.obj
+*.a
+*.lib
+*.exe

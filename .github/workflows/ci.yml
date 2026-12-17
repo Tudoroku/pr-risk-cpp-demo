@@ -1,0 +1,55 @@
+name: CMake & pr-risk Demo CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure and build with CMake
+        run: cmake -S . -B build && cmake --build build --config Debug
+
+      - name: Run CTest
+        run: ctest --test-dir build -C Debug --output-on-failure
+
+  pr-risk-analysis:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pr-risk
+        run: pip install "git+https://github.com/Tudoroku/pr-risk.git@main"
+
+      - name: Validate trusted policy on origin/main
+        run: pr-risk config validate --repo . --config-ref origin/main
+
+      - name: Run pr-risk analysis (trusted config + merge-base + checks)
+        shell: bash
+        run: |
+          set -o pipefail
+          pr-risk analyze \
+            --repo . \
+            --base origin/main \
+            --diff-mode merge-base \
+            --config-ref origin/main \
+            --run-checks \
+            --format markdown \
+            --ci | tee -a "$GITHUB_STEP_SUMMARY"
