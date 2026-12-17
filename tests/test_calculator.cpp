@@ -35,6 +35,14 @@ int main() {
     expect_equal(calc.multiply(3, 7), 21, "multiply(3, 7)");
     expect_near(calc.divide(9.0, 2.0), 4.5, 1e-9, "divide(9.0, 2.0)");
     expect_equal(calc.sum({1, 2, 3, 4}), 10, "sum({1, 2, 3, 4})");
+    expect_equal(calc.sum({}), 0, "sum({})");
+
+    const double normalized_zero = calc.divide(0.0, -5.0);
+    expect_near(normalized_zero, 0.0, 1e-12, "divide(0.0, -5.0)");
+    if (std::signbit(normalized_zero)) {
+        std::cerr << "FAIL: divide(0.0, -5.0) should normalize negative zero to +0.0\n";
+        ++failures;
+    }
 
     bool threw = false;
     try {
