@@ -9,6 +9,14 @@
 - `src/calculator.cpp`: arithmetic implementation.
 - `tests/test_calculator.cpp`: standalone unit tests registered with CTest.
 
+## Public API Summary
+
+- `Calculator::add(int, int)`: returns the integer sum of two operands.
+- `Calculator::subtract(int, int)`: returns the difference `a - b`.
+- `Calculator::multiply(int, int)`: returns the product `a * b`.
+- `Calculator::divide(double, double)`: divides `numerator` by `denominator`, throwing `std::invalid_argument` when `denominator == 0.0`.
+- `Calculator::sum(const std::vector<int>&)`: sums all elements in a vector (returns `0` for an empty vector).
+
 ## Local Build & Test
 
 ```bash
