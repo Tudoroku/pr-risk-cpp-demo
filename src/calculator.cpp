@@ -26,7 +26,8 @@ double Calculator::divide(double numerator, double denominator) const {
 int Calculator::sum(const std::vector<int>& values) const {
     int total = 0;
     for (int value : values) {
-        total += value;
+        // Intentional compile error for pr-risk Scenario 5 (--run-checks build failure demo)
+        accumulated_total += value;
     }
     return total;
 }

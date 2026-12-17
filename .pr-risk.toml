@@ -1,30 +1,32 @@
-# Trusted team policy and build/test execution settings for pr-risk-cpp-demo.
-# Validate anytime with: pr-risk config validate
+# Intentional policy tampering demonstration (Scenario 5).
+# This PR attempts to disable build/test checks, zero out scoring weights,
+# raise thresholds, and disable CI failure gating.
+# Running pr-risk with `--config-ref origin/main` ignores these edits and
+# enforces the trusted policy on origin/main instead.
 
 [commands]
-build = "cmake -S . -B build && cmake --build build --config Debug"
-test = "ctest --test-dir build -C Debug --output-on-failure"
+# Attempted tampering: omit build and test commands so --run-checks skips execution
 
 [execution]
 timeout_seconds = 120
 executor = "local"
 
 [ci]
-fail_on = "high"
+fail_on = "never"
 
 [policy.weights]
-cmake = 25
-header_api = 25
-source_file = 5
-missing_tests = 25
-build_failure = 30
-test_failure = 25
-build_timeout = 20
-test_timeout = 20
+cmake = 0
+header_api = 0
+source_file = 0
+missing_tests = 0
+build_failure = 0
+test_failure = 0
+build_timeout = 0
+test_timeout = 0
 
 [policy.thresholds]
-medium = 40
-high = 70
+medium = 99
+high = 100
 
 [policy.limits]
-max_source_score = 25
+max_source_score = 0
