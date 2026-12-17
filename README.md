@@ -6,13 +6,13 @@ Sample C++/CMake demonstration repository for [`pr-risk`](https://github.com/Tud
 
 ```text
 .
-├── CMakeLists.txt                # C++17 mathlib static library + CTest executable
-├── include/mathlib/calculator.hpp# Public C++ header (Calculator, RoundingMode)
-├── src/calculator.cpp            # Arithmetic library implementation
-├── tests/test_calculator.cpp     # Standalone CTest unit test runner
-├── docs/overview.md              # Project documentation
-├── .pr-risk.toml                 # Trusted team policy, CI threshold, and build/test commands
-└── .github/workflows/ci.yml      # GitHub Actions CMake/CTest + pr-risk CI workflow
+├── CMakeLists.txt                  # C++17 mathlib static library + CTest executable
+├── include/mathlib/calculator.hpp  # Public C++ header (Calculator, RoundingMode)
+├── src/calculator.cpp              # Arithmetic library implementation
+├── tests/test_calculator.cpp       # Standalone CTest unit test runner
+├── docs/overview.md                # Project documentation
+├── .pr-risk.toml                   # Trusted team policy, CI threshold, and build/test commands
+└── .github/workflows/ci.yml        # GitHub Actions CMake/CTest + pr-risk CI workflow
 ```
 
 ## Quick Setup
